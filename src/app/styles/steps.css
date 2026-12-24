@@ -1,0 +1,211 @@
+/* A trail with painted marks, the way they stand on trees. The first ones help the most. */
+.steps-lead {
+  max-width: 60ch;
+  margin: 24px 0 0;
+}
+
+.trail {
+  position: relative;
+  max-width: 1120px;
+  margin: clamp(32px, 4vw, 64px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The path itself: a dashed line from mark to mark. */
+.trail::before {
+  content: "";
+  position: absolute;
+  left: 25px;
+  top: 30px;
+  bottom: 60px;
+  width: 4px;
+  background: repeating-linear-gradient(var(--grain) 0 11px, transparent 11px 20px);
+}
+
+.trail > li {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 0 clamp(16px, 3vw, 44px);
+  padding-bottom: 14px;
+}
+
+.blaze {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 66px;
+  margin-top: 4px;
+  background: var(--mark);
+  color: var(--ground);
+  font-size: 31px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  clip-path: polygon(6% 2%, 97% 0, 100% 46%, 95% 98%, 52% 100%, 3% 96%, 0 52%);
+}
+
+.trail > li:nth-child(even) .blaze {
+  clip-path: polygon(2% 4%, 60% 0, 96% 3%, 100% 60%, 98% 97%, 40% 98%, 4% 100%, 1% 40%);
+}
+
+.steps summary {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 32px;
+  padding: 18px 46px 18px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.steps summary::-webkit-details-marker {
+  display: none;
+}
+
+.steps summary::before,
+.steps summary::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  top: 34px;
+  width: 20px;
+  height: 4px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: rotate 260ms var(--ease);
+}
+
+.steps summary::after {
+  rotate: 90deg;
+}
+
+.steps [open] > summary::after {
+  rotate: 180deg;
+}
+
+.steps summary h3 {
+  flex: 1 1 340px;
+  font-size: clamp(24px, 2.4vw, 36px);
+  line-height: 1.12;
+  letter-spacing: -0.014em;
+}
+
+.steps summary:hover h3 {
+  text-decoration: underline 3px;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--mark);
+}
+
+.step-cost {
+  display: flex;
+  gap: 18px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.step-cost span:first-child {
+  font-weight: 750;
+}
+
+.step-cost span:last-child {
+  color: var(--soft);
+}
+
+.step-body {
+  padding: 0 0 34px;
+}
+
+.step-body > p {
+  max-width: 60ch;
+  margin: 0;
+}
+
+.step-body > ul {
+  max-width: 64ch;
+  margin: 12px 0 0;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.step-body > ul li {
+  padding: 3px 0;
+}
+
+.step-body > ul code,
+.guide-text p code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--raise);
+  overflow-wrap: anywhere;
+}
+
+.step-file {
+  margin-top: 24px;
+}
+
+.step-file > p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.step-file pre {
+  max-height: 340px;
+  margin: 8px 0 0;
+  padding: 18px 20px;
+  overflow: auto;
+  border-radius: 7px;
+  background: var(--raise);
+  font-size: 15px;
+  line-height: 23px;
+  tab-size: 2;
+}
+
+.step-file pre code {
+  font-size: inherit;
+}
+
+.step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 26px;
+  margin-top: 14px;
+}
+
+/* Opening pushes the rest of the trail down softly where the browser can do it. */
+@supports (interpolate-size: allow-keywords) {
+  .steps details {
+    interpolate-size: allow-keywords;
+  }
+
+  .steps details::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 340ms var(--ease), content-visibility 340ms allow-discrete;
+  }
+
+  .steps details[open]::details-content {
+    height: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .trail > li {
+    grid-template-columns: 42px minmax(0, 1fr);
+  }
+
+  .trail::before {
+    left: 19px;
+  }
+
+  .blaze {
+    height: 54px;
+    font-size: 25px;
+  }
+
+  .steps summary {
+    padding-right: 34px;
+  }
+}

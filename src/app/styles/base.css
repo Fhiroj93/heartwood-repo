@@ -1,0 +1,277 @@
+/*
+ * Three colours: moss, spruce and wood. Everything else is a tint or a shade of them.
+ * Two grounds, a and b, take turns down the page. By day a is a mossy clearing and b is the shade of the spruces.
+ * At night a is the dark forest and b is where some light still falls.
+ * They are registered as colours, so that they can change slowly while the light travels round the slice.
+ */
+@property --a-ground { syntax: "<color>"; inherits: true; initial-value: #dce6d3; }
+@property --a-ink { syntax: "<color>"; inherits: true; initial-value: #14342a; }
+@property --a-soft { syntax: "<color>"; inherits: true; initial-value: #3a574a; }
+@property --a-line { syntax: "<color>"; inherits: true; initial-value: #aebfa9; }
+@property --a-mark { syntax: "<color>"; inherits: true; initial-value: #8a3d1c; }
+@property --a-raise { syntax: "<color>"; inherits: true; initial-value: #cbd8c1; }
+@property --b-ground { syntax: "<color>"; inherits: true; initial-value: #14342a; }
+@property --b-ink { syntax: "<color>"; inherits: true; initial-value: #dce6d3; }
+@property --b-soft { syntax: "<color>"; inherits: true; initial-value: #a9bfae; }
+@property --b-line { syntax: "<color>"; inherits: true; initial-value: #3b5e50; }
+@property --b-raise { syntax: "<color>"; inherits: true; initial-value: #1d4538; }
+
+:root {
+  --moss: #dce6d3;
+  --spruce: #14342a;
+  --forest: #0c1f18;
+  --tan: #e3be86;
+  --pale: #f8e3bd;
+  --heart: #8a3d1c;
+  --bark: #3b170b;
+
+  --a-ground: #dce6d3;
+  --a-ink: #14342a;
+  --a-soft: #3a574a;
+  --a-line: #aebfa9;
+  --a-mark: #8a3d1c;
+  --a-raise: #cbd8c1;
+  --b-ground: #14342a;
+  --b-ink: #dce6d3;
+  --b-soft: #a9bfae;
+  --b-line: #3b5e50;
+  --b-raise: #1d4538;
+
+  --a-grain: #8a3d1c;
+
+  --edge: clamp(20px, 4.5vw, 84px);
+  /* How high the forest stands on the edge of a section. */
+  --trees: clamp(56px, 8vw, 122px);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition:
+    --a-ground 900ms ease-in-out,
+    --a-ink 900ms ease-in-out,
+    --a-soft 900ms ease-in-out,
+    --a-line 900ms ease-in-out,
+    --a-mark 900ms ease-in-out,
+    --a-raise 900ms ease-in-out,
+    --b-ground 900ms ease-in-out,
+    --b-ink 900ms ease-in-out,
+    --b-soft 900ms ease-in-out,
+    --b-line 900ms ease-in-out,
+    --b-raise 900ms ease-in-out;
+}
+
+:root[data-theme="dark"] {
+  --a-ground: #0c1f18;
+  --a-ink: #dce6d3;
+  --a-soft: #a3b8a6;
+  --a-line: #2d483c;
+  --a-mark: #e3be86;
+  --a-raise: #132c23;
+  --b-ground: #1c4537;
+  --b-ink: #e6eede;
+  --b-soft: #bccdbc;
+  --b-line: #41705d;
+  --b-raise: #255544;
+  --a-grain: #b97d4b;
+}
+
+.on-a {
+  --ground: var(--a-ground);
+  --ink: var(--a-ink);
+  --soft: var(--a-soft);
+  --line: var(--a-line);
+  --mark: var(--a-mark);
+  --raise: var(--a-raise);
+  --grain: var(--a-grain);
+  --button: var(--a-ink);
+  --button-text: var(--a-ground);
+}
+
+.on-b {
+  --ground: var(--b-ground);
+  --ink: var(--b-ink);
+  --soft: var(--b-soft);
+  --line: var(--b-line);
+  --mark: var(--tan);
+  --raise: var(--b-raise);
+  --grain: #c08a5c;
+  --button: var(--tan);
+  --button-text: var(--spruce);
+}
+
+.on-a,
+.on-b {
+  background-color: var(--ground);
+  color: var(--ink);
+}
+
+@layer base {
+  html {
+    background: var(--a-ground);
+    color: var(--a-ink);
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font: 470 18px/28px var(--font-sign), sans-serif;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    font-weight: 800;
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+  }
+
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  code,
+  pre {
+    font-family: var(--font-code), monospace;
+    font-size: 0.86em;
+    font-variant-ligatures: none;
+  }
+
+  strong {
+    font-weight: 750;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--mark, var(--a-mark));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--tan);
+    color: var(--spruce);
+  }
+
+  main:focus {
+    outline: none;
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--button);
+  color: var(--button-text);
+  font: 750 18px/1.2 var(--font-sign), sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 140ms var(--ease), background-color 140ms linear;
+}
+
+.button:hover {
+  background: color-mix(in oklab, var(--button) 86%, var(--pale));
+}
+
+.button:active {
+  transform: translateY(2px);
+}
+
+.button:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 700 17px/1.3 var(--font-sign), sans-serif;
+  text-decoration: underline 2px;
+  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.text-button:hover {
+  text-decoration-color: currentColor;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="url"],
+select {
+  min-height: 52px;
+  padding: 0 14px;
+  border: 2px solid var(--soft);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink);
+  font: 550 18px/1.2 var(--font-sign), sans-serif;
+}
+
+input::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 20;
+  left: var(--edge);
+  top: 0;
+  padding: 12px 18px;
+  background: var(--tan);
+  color: var(--spruce);
+  font-weight: 750;
+  transform: translateY(-110%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.no-script {
+  padding: 24px var(--edge);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  :root {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

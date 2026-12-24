@@ -1,0 +1,242 @@
+/* The folders as branches. The upright line is the trunk, and every folder bends off as thick as it has files. */
+.branches,
+.branches ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.part > .branches {
+  --trunk: 13px;
+  --reach: 58px;
+  margin-top: 26px;
+}
+
+.branches ul {
+  --trunk: 5px;
+  --reach: 38px;
+  margin-top: 16px;
+}
+
+.branches li {
+  position: relative;
+  padding: 0 0 10px calc(var(--reach) + 14px);
+}
+
+.branches li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -12px;
+  width: var(--reach);
+  height: calc(27px + var(--thick) / 2);
+  box-sizing: border-box;
+  border: 0 solid var(--grain);
+  border-width: 0 0 var(--thick) var(--trunk);
+  border-radius: 0 3px 0 calc(var(--reach) * 0.62);
+}
+
+.branches li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -12px;
+  bottom: 12px;
+  width: var(--trunk);
+  background: var(--grain);
+}
+
+.branches li > p {
+  margin: 0;
+  line-height: 26px;
+}
+
+.branches a {
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+.branches span {
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+.branches em {
+  display: block;
+  max-width: 54ch;
+  color: var(--soft);
+  font-style: normal;
+}
+
+.moments {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.moments li {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 2px 24px;
+  padding: 12px 0;
+  border-top: 1.5px solid var(--line);
+}
+
+.moments p {
+  margin: 0;
+}
+
+.moments em {
+  font-style: normal;
+  font-weight: 700;
+}
+
+.ring-table {
+  max-height: 420px;
+  margin-top: 8px;
+  overflow: auto;
+  border-block: 1.5px solid var(--line);
+}
+
+.ring-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ring-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--ground);
+}
+
+.ring-table th,
+.ring-table td {
+  padding: 8px 14px 8px 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ring-table th:first-child {
+  text-align: left;
+  font-weight: 600;
+}
+
+.packages,
+.findings {
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.packages > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 24px;
+  padding: 12px 0;
+  border-top: 1.5px solid var(--line);
+}
+
+.packages p {
+  margin: 0;
+}
+
+.packages code {
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.packages small {
+  display: block;
+  color: var(--soft);
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.package-move {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.package-move i {
+  font-style: normal;
+}
+
+.packages > li[data-state="trouble"] .package-name::before,
+.findings li[data-serious] h4::before {
+  content: "";
+  display: inline-block;
+  width: 17px;
+  height: 15px;
+  margin-right: 9px;
+  background: var(--mark);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.package-notes {
+  grid-column: 1 / -1;
+  margin: 8px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.package-notes li {
+  max-width: 66ch;
+  padding: 3px 0;
+  overflow-wrap: anywhere;
+}
+
+.findings > li {
+  padding: 18px 0;
+  border-top: 1.5px solid var(--line);
+}
+
+.findings h4 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 27px;
+}
+
+.findings h4 small {
+  margin-left: 12px;
+  color: var(--mark);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.findings p {
+  max-width: 62ch;
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 979px) {
+  .chapter-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .chapter-plate {
+    position: static;
+    justify-self: center;
+    width: min(78vw, 460px);
+  }
+}
+
+@media (max-width: 560px) {
+  .moments li,
+  .root-files > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .part > .branches {
+    --reach: 34px;
+  }
+
+  .branches ul {
+    --reach: 24px;
+  }
+}

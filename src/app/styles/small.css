@@ -1,0 +1,102 @@
+/* Privacy, the lost page and the broken page. */
+.small-page {
+  position: relative;
+  min-height: 100svh;
+  padding: clamp(110px, 15svh, 170px) var(--edge) calc(var(--trees) + 90px);
+}
+
+.small-page h1 {
+  max-width: 13ch;
+  font-size: clamp(48px, 7.6vw, 138px);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+
+.small-page > p {
+  max-width: 56ch;
+  margin: 26px 0 0;
+  font-size: clamp(18px, 1.4vw, 22px);
+  line-height: 1.45;
+}
+
+.small-page .button {
+  margin-top: 28px;
+}
+
+.small-page .text-button {
+  margin-left: 22px;
+}
+
+.visits {
+  margin: clamp(36px, 5vw, 72px) 0 0;
+}
+
+.visits > div {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 4px clamp(24px, 5vw, 90px);
+  padding: 22px 0;
+  border-top: 2px solid var(--line);
+}
+
+.visits dt {
+  font-size: clamp(24px, 2.4vw, 38px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.014em;
+}
+
+.visits dt small {
+  display: block;
+  margin-top: 6px;
+  color: var(--soft);
+  font-family: var(--font-code), monospace;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.visits dd {
+  max-width: 62ch;
+  margin: 0;
+}
+
+.lost-slice {
+  position: absolute;
+  right: -8vw;
+  bottom: 0;
+  width: min(64vw, 900px);
+  height: auto;
+}
+
+.lost > :not(svg) {
+  position: relative;
+}
+
+@media (max-width: 700px) {
+  .visits > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .small-page .text-button {
+    margin-left: 0;
+  }
+}
+
+.lost-slice path {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 3;
+  stroke-dasharray: 9 13;
+}
+
+/* The trunk that lies across the broken page. */
+.fallen {
+  position: absolute;
+  left: -4vw;
+  bottom: calc(var(--trees) + 30px);
+  width: 108vw;
+  height: clamp(54px, 7vw, 104px);
+  rotate: -4deg;
+  background: linear-gradient(#7a3a1e 0 14%, #5a2713 14% 37%, #6b2f17 37% 58%, #4c2010 58% 79%, #3b170b 79%);
+}

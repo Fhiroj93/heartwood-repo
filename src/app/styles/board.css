@@ -1,0 +1,196 @@
+/* The board with the address: painted wood with a routed line along its edge, like the signs in a national park. */
+.board {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 520px;
+  margin-top: 26px;
+  padding: 16px 16px 18px;
+  border-radius: 12px;
+  background: var(--b-ground);
+  color: var(--b-ink);
+  --ink: var(--b-ink);
+  --soft: var(--b-soft);
+  --mark: var(--tan);
+  --button: var(--tan);
+  --button-text: var(--spruce);
+  box-shadow: inset 0 0 0 5px var(--b-ground), inset 0 0 0 6.5px color-mix(in oklab, var(--b-ink) 34%, transparent);
+}
+
+.board label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.board-row {
+  display: flex;
+  gap: 8px;
+}
+
+.board input {
+  flex: 1;
+  min-width: 0;
+  padding-inline: 11px;
+}
+
+.board-problem {
+  margin: 0;
+  font-weight: 600;
+}
+
+.board-problem:not(:empty) {
+  margin-top: 10px;
+}
+
+.examples {
+  margin-top: 26px;
+}
+
+.examples h2 {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.examples ul {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.examples li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 12px;
+}
+
+.examples a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  font-weight: 800;
+}
+
+.examples span {
+  color: var(--soft);
+}
+
+.steps-now {
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Every step is a small ring: open, half drawn, or closed. */
+.steps-now li {
+  position: relative;
+  padding: 5px 0 5px 34px;
+  font-weight: 600;
+}
+
+.steps-now li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 9px;
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  border: 3px solid var(--line);
+  border-radius: 50%;
+}
+
+.steps-now li[data-state="waiting"] {
+  color: var(--soft);
+}
+
+.steps-now li[data-state="working"]::before {
+  border-color: var(--ink) var(--line) var(--line) var(--ink);
+  animation: ring-round 1.1s linear infinite;
+}
+
+.steps-now li[data-state="done"]::before {
+  border: 6px solid var(--ink);
+}
+
+.steps-now li[data-state="partly"]::before {
+  border-color: var(--ink);
+}
+
+@keyframes ring-round {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.hero .steps-now ~ .button {
+  margin-top: 20px;
+}
+
+.meter {
+  max-width: 46ch;
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+.meter p {
+  margin: 0;
+}
+
+.meter ol {
+  margin: 0 0 12px;
+  padding-left: 22px;
+  list-style: decimal;
+}
+
+.meter form label {
+  display: block;
+  font-weight: 700;
+}
+
+.meter form input {
+  width: 100%;
+  margin: 4px 0 8px;
+}
+
+.meter form .button {
+  margin-top: 12px;
+}
+
+.hero .failure-title {
+  white-space: normal;
+  font-size: clamp(48px, 5.6vw, 104px);
+}
+
+.failure-more {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 22px;
+  margin: 14px 0 0;
+}
+
+@media (max-width: 979px), (max-aspect-ratio: 1/1) {
+  .board {
+    width: auto;
+    margin-top: 20px;
+  }
+
+  .hero .failure-title {
+    font-size: clamp(40px, 11.6vw, 96px);
+  }
+}
+
+@media (max-width: 460px) {
+  .board-row {
+    flex-direction: column;
+  }
+
+  .board input {
+    flex: none;
+  }
+
+  .examples a {
+    min-height: 44px;
+  }
+}

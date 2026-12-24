@@ -1,0 +1,236 @@
+/* The one section of the start page below the tool: how to read a slice. */
+.legend-head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 24px clamp(32px, 6vw, 110px);
+  align-items: end;
+}
+
+.legend-head p {
+  max-width: 48ch;
+  margin: 0;
+  font-size: clamp(18px, 1.4vw, 22px);
+  line-height: 1.45;
+}
+
+.legend-note {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--soft);
+}
+
+/* A rod drilled out of the example, from the middle to the bark. The notes stand above and below it. */
+.core {
+  position: relative;
+  height: 452px;
+  margin: clamp(24px, 3vw, 48px) 0 20px;
+}
+
+.core-rod {
+  position: absolute;
+  left: 0;
+  top: calc(50% - var(--thick) / 2);
+  width: var(--length);
+  height: var(--thick);
+}
+
+.core-rod canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+}
+
+.core ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.core li {
+  position: absolute;
+  left: var(--place);
+  width: 232px;
+}
+
+.core li[data-side="above"] {
+  bottom: calc(50% + var(--thick) / 2 + 52px);
+}
+
+.core li[data-side="below"] {
+  top: calc(50% + var(--thick) / 2 + 52px);
+}
+
+.core h3 {
+  font-size: 25px;
+  line-height: 30px;
+}
+
+.core li p {
+  margin: 2px 0 0;
+  color: var(--soft);
+  font-size: 17px;
+  line-height: 24px;
+}
+
+/* A thin line under the note, and from it one more into the wood. */
+.core li::before {
+  content: "";
+  position: absolute;
+  left: min(0px, var(--shift));
+  width: calc(max(100%, var(--shift)) - min(0px, var(--shift)));
+  height: 2px;
+  background: var(--soft);
+}
+
+.core li i {
+  position: absolute;
+  left: var(--shift);
+  width: 2px;
+  height: 76px;
+  background: var(--soft);
+}
+
+.core li i::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--pale);
+  box-shadow: 0 0 0 2px var(--spruce);
+}
+
+.core li[data-side="above"]::before,
+.core li[data-side="above"] i {
+  top: calc(100% + 12px);
+}
+
+.core li[data-side="above"] i::after {
+  bottom: 0;
+}
+
+.core li[data-side="below"]::before,
+.core li[data-side="below"] i {
+  bottom: calc(100% + 12px);
+}
+
+.core li[data-side="below"] i::after {
+  top: 0;
+}
+
+/* On a phone the rod stands upright, with the middle of the tree at the top and the notes beside it. */
+.core[data-upright] {
+  height: var(--length);
+  margin-block: 36px;
+}
+
+.core[data-upright] .core-rod {
+  left: 72px;
+  top: 0;
+  transform: rotate(90deg);
+  transform-origin: 0 0;
+}
+
+.core[data-upright] li {
+  left: 118px;
+  right: 0;
+  top: var(--place);
+  bottom: auto;
+  width: auto;
+}
+
+.core[data-upright] h3 {
+  font-size: 21px;
+  line-height: 26px;
+}
+
+.core[data-upright] li p {
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.core[data-upright] li::before {
+  left: -26px;
+  top: min(13px, var(--shift));
+  bottom: auto;
+  width: 2px;
+  height: calc(max(13px, var(--shift)) - min(13px, var(--shift)));
+}
+
+.core[data-upright] li::after {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: 12px;
+  width: 18px;
+  height: 2px;
+  background: var(--soft);
+}
+
+.core[data-upright] li i {
+  left: -64px;
+  top: var(--shift);
+  bottom: auto;
+  width: 40px;
+  height: 2px;
+}
+
+.core[data-upright] li i::after {
+  left: 0;
+  top: -5px;
+  bottom: auto;
+}
+
+/* The layers as a list of words. No boxes: the words are large enough to stand on their own. */
+.layers h2 {
+  max-width: 17ch;
+}
+
+.layers dl {
+  margin: clamp(36px, 5vw, 80px) 0 0;
+}
+
+.layers dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 6px clamp(32px, 6vw, 110px);
+  align-items: center;
+  padding: clamp(14px, 1.6vw, 26px) 0;
+  border-top: 2px solid var(--line);
+}
+
+.layers dt {
+  font-size: clamp(48px, 8.2vw, 148px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.034em;
+  color: var(--mark);
+  transition: translate 420ms var(--ease);
+}
+
+.layers dl > div:hover dt {
+  translate: 14px 0;
+}
+
+.layers dd {
+  max-width: 46ch;
+  margin: 0;
+}
+
+.layers-end {
+  max-width: 60ch;
+  margin: 0;
+  padding-top: 28px;
+  border-top: 2px solid var(--line);
+  font-size: clamp(18px, 1.4vw, 22px);
+  line-height: 1.45;
+}
+
+@media (max-width: 979px) {
+  .legend-head,
+  .layers dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

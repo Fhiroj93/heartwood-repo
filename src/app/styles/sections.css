@@ -1,0 +1,272 @@
+/* What all sections below the first screen share. */
+.scores,
+.chapter,
+.steps,
+.leave,
+.legend,
+.layers,
+.site-footer {
+  position: relative;
+  padding: clamp(36px, 5vw, 84px) var(--edge) calc(var(--trees) + clamp(56px, 6vw, 110px));
+}
+
+.scores h2,
+.steps h2,
+.legend h2,
+.layers h2 {
+  font-size: clamp(44px, 6.5vw, 112px);
+  line-height: 0.94;
+  letter-spacing: -0.028em;
+}
+
+/* The shadow of a forest stands on the upper edge of a section. */
+.treeline {
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  width: 100%;
+  height: var(--trees);
+  fill: var(--ground);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .treeline {
+      animation: trees-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+
+    /* Full as soon as the row can be read, because a half-filled bar would say something wrong. */
+    .checks li::before {
+      animation: fill-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 8%;
+    }
+  }
+}
+
+@keyframes trees-grow {
+  from {
+    transform: scaleY(0.3);
+  }
+}
+
+@keyframes fill-up {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.part {
+  margin-top: clamp(44px, 4.6vw, 76px);
+}
+
+.part > h3 {
+  font-size: clamp(27px, 2.5vw, 40px);
+  line-height: 1.08;
+  letter-spacing: -0.014em;
+}
+
+.part > p {
+  max-width: 62ch;
+  margin: 10px 0 0;
+  color: var(--soft);
+}
+
+.part summary,
+.guide summary,
+.meter summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline 2px;
+  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.part summary:hover,
+.guide summary:hover,
+.meter summary:hover {
+  text-decoration-color: currentColor;
+}
+
+details.part {
+  margin-top: 18px;
+}
+
+.part + details.part,
+.part > details {
+  margin-top: 22px;
+}
+
+/* The score: four pieces of wood, as wide as they count and as high as they got. */
+.scores ol {
+  display: flex;
+  gap: 5px;
+  margin: clamp(28px, 4vw, 60px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scores li {
+  flex: var(--weight) 1 0;
+  min-width: 0;
+}
+
+.scores li a {
+  display: block;
+  text-decoration: none;
+}
+
+.scores-wood {
+  position: relative;
+  display: block;
+  height: clamp(210px, 27vw, 410px);
+  border-bottom: 3px solid var(--ink);
+  background: linear-gradient(var(--line), var(--line)) 0 0 / 100% 2px no-repeat;
+  overflow: clip;
+}
+
+.scores-wood::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--score) * 1%);
+  background: var(--wood);
+  transition: scale 260ms var(--ease);
+  transform-origin: 50% 100%;
+}
+
+.scores li a:hover .scores-wood::before {
+  scale: 1 1.02;
+}
+
+[data-layer="bark"] {
+  --wood: linear-gradient(90deg, #4c2010 0 5%, #7a3a1e 5% 13%, #5a2713 13% 22%, #7a3a1e 22% 27%, #4c2010 27% 36%, #6b2f17 36% 47%, #4c2010 47% 51%, #7a3a1e 51% 63%, #5a2713 63% 71%, #7a3a1e 71% 76%, #4c2010 76% 86%, #6b2f17 86%);
+  --on-wood: var(--pale);
+}
+
+[data-layer="living"] {
+  --wood: #8fc195;
+  --on-wood: var(--spruce);
+}
+
+[data-layer="sapwood"] {
+  --wood: repeating-linear-gradient(90deg, #e3be86 0 21px, #d9b078 21px 23px, #e3be86 23px 37px, #d9b078 37px 38px);
+  --on-wood: var(--spruce);
+}
+
+[data-layer="heartwood"] {
+  --wood: repeating-linear-gradient(90deg, #8a3d1c 0 12px, #742f13 12px 14px, #8a3d1c 14px 21px, #742f13 21px 22px);
+  --on-wood: var(--pale);
+}
+
+.scores-wood strong {
+  position: absolute;
+  left: clamp(6px, 1.4vw, 22px);
+  bottom: calc(var(--score) * 1%);
+  translate: 0 calc(100% + clamp(8px, 1vw, 18px));
+  color: var(--on-wood);
+  font-size: clamp(38px, 6.6vw, 112px);
+  font-weight: 800;
+  line-height: 0.76;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.scores li[data-low] .scores-wood strong {
+  translate: 0 -12px;
+  color: var(--ink);
+}
+
+.scores-name {
+  display: block;
+  margin-top: 12px;
+  font-size: clamp(16px, 1.7vw, 26px);
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.scores-name small {
+  display: block;
+  color: var(--soft);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.scores li a:hover .scores-name {
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+}
+
+.scores-text {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 20px clamp(32px, 5vw, 90px);
+  margin-top: clamp(28px, 3vw, 48px);
+}
+
+.scores-text p {
+  max-width: 62ch;
+  margin: 0;
+}
+
+.gaps h3 {
+  font-size: 20px;
+}
+
+.gaps ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+@media (max-width: 640px) {
+  .scores ol {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .scores li {
+    flex: none;
+  }
+
+  /* Lying down, the pieces are as high as they count and as long as they got. */
+  .scores-wood {
+    height: calc(var(--weight) * 3px);
+    border-bottom: 0;
+    border-left: 3px solid var(--ink);
+    background: linear-gradient(var(--line), var(--line)) 100% 0 / 2px 100% no-repeat;
+  }
+
+  .scores-wood::before {
+    inset: 0 auto 0 0;
+    width: calc(var(--score) * 1%);
+    height: auto;
+  }
+
+  .scores-wood strong,
+  .scores li[data-low] .scores-wood strong {
+    left: 12px;
+    bottom: 50%;
+    translate: 0 50%;
+    font-size: 48px;
+  }
+
+  .scores li[data-low] .scores-wood strong {
+    left: calc(var(--score) * 1% + 10px);
+  }
+
+  .scores-name {
+    margin-top: 4px;
+  }
+
+  .scores-name small {
+    display: inline;
+    margin-left: 6px;
+  }
+}

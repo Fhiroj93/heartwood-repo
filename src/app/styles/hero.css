@@ -1,0 +1,181 @@
+/* The first screen. The slice lies on the right and runs out of the picture, the text stands on the left. */
+.hero {
+  --column: clamp(440px, 36vw, 690px);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  /* A little higher than the window, so that only the tips of the trees below look into the first screen. */
+  min-height: calc(max(100svh, 720px) + var(--trees) * 0.72);
+  overflow: clip;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: calc(var(--column) + var(--edge));
+  padding: clamp(96px, 13svh, 150px) 0 calc(36px + var(--trees) * 0.72) var(--edge);
+  pointer-events: none;
+}
+
+.hero-text > * {
+  pointer-events: auto;
+}
+
+.hero h1 {
+  font-size: clamp(56px, 6.9vw, 132px);
+  line-height: 0.92;
+  letter-spacing: -0.022em;
+  white-space: nowrap;
+}
+
+.lead {
+  max-width: 41ch;
+  margin: 24px 0 0;
+  font-size: clamp(18px, 1.4vw, 23px);
+  line-height: 1.45;
+}
+
+.plate-label {
+  max-width: 46ch;
+  margin: auto 0 0;
+  padding-top: 26px;
+  color: var(--soft);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* The name of a repository. The longer it is, the smaller it gets, so that it always fits beside the bark. */
+.hero .repo-name {
+  max-width: 100%;
+  font-size: clamp(34px, calc(var(--column) / var(--wide)), 116px);
+  line-height: 0.95;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.repo-name span {
+  display: block;
+  margin-bottom: 0.1em;
+  font-size: max(22px, 0.3em);
+  letter-spacing: 0;
+}
+
+.score-line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 0;
+}
+
+.score-line strong {
+  font-size: clamp(72px, 7.4vw, 132px);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: var(--mark);
+  font-variant-numeric: tabular-nums;
+}
+
+.score-line span {
+  max-width: 14ch;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.score-line a {
+  display: block;
+  min-height: 28px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.overview {
+  max-width: 44ch;
+  margin-top: 20px;
+}
+
+.overview p {
+  margin: 0 0 8px;
+  line-height: 26px;
+}
+
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 24px;
+  margin: 14px 0 0;
+}
+
+.read-when {
+  margin: 8px 0 0;
+  color: var(--soft);
+  font-size: 16px;
+}
+
+.read-when .text-button {
+  margin-right: 14px;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+@media (max-width: 979px), (max-aspect-ratio: 1/1) {
+  .hero {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  /* The text is taken apart, so that the slice can stand between the first words and the rest. */
+  .hero-text {
+    display: contents;
+  }
+
+  .hero-text > * {
+    position: relative;
+    z-index: 3;
+    order: 3;
+    margin-inline: var(--edge);
+  }
+
+  .hero-text > h1,
+  .hero-text > h1 + .lead,
+  .hero-text > .board,
+  .hero-text > .score-line,
+  .hero-text > .steps-now {
+    order: 1;
+  }
+
+  .hero h1 {
+    padding-top: 84px;
+  }
+
+  .hero-text > .button {
+    align-self: flex-start;
+  }
+
+  .hero-text > :last-child {
+    margin-bottom: calc(var(--trees) + 28px);
+  }
+
+  .hero h1 {
+    font-size: clamp(48px, 15.4vw, 132px);
+  }
+
+  .hero .repo-name {
+    font-size: clamp(30px, calc((100vw - var(--edge) * 2) / var(--wide)), 104px);
+  }
+
+  .lead {
+    margin-top: 16px;
+  }
+
+  .plate-label {
+    order: 2;
+    margin-block: 0;
+    padding-top: 20px;
+  }
+}

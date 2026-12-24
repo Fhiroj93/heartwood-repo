@@ -1,0 +1,261 @@
+/* The last stop of a report: a guide and the next address on the left, things to take home on the right. */
+.leave {
+  display: grid;
+  grid-template: "guide take" auto "next take" 1fr / minmax(0, 7fr) minmax(0, 6fr);
+  gap: clamp(48px, 5vw, 88px) clamp(48px, 6vw, 110px);
+}
+
+.guide {
+  grid-area: guide;
+}
+
+.take {
+  grid-area: take;
+}
+
+.next-tree {
+  grid-area: next;
+}
+
+.next-tree .board {
+  max-width: none;
+}
+
+.leave h2 {
+  font-size: clamp(36px, 4.4vw, 76px);
+  line-height: 0.98;
+  letter-spacing: -0.026em;
+}
+
+.guide-board {
+  --ink: var(--b-ink);
+  --soft: var(--b-soft);
+  --line: var(--b-line);
+  --mark: var(--tan);
+  --button: var(--tan);
+  --button-text: var(--spruce);
+  padding: clamp(28px, 3.4vw, 56px);
+  border-radius: 16px;
+  background: var(--b-ground);
+  color: var(--b-ink);
+  box-shadow: inset 0 0 0 7px var(--b-ground), inset 0 0 0 9px color-mix(in oklab, var(--b-ink) 32%, transparent);
+}
+
+.guide-board p {
+  max-width: 54ch;
+  margin: 16px 0;
+}
+
+.guide-board details p {
+  margin: 4px 0;
+}
+
+.guide-board details ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.guide-status:empty {
+  display: none;
+}
+
+.guide-status {
+  font-weight: 650;
+}
+
+/* While the model works, a ring turns beside the words. */
+.guide-status[data-busy]::before {
+  content: "";
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin-right: 10px;
+  box-sizing: border-box;
+  border: 3px solid var(--mark);
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -2px;
+  animation: ring-round 1.1s linear infinite;
+}
+
+.guide-session {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.guide select {
+  max-width: 100%;
+}
+
+.guide option {
+  background: var(--b-ground);
+  color: var(--b-ink);
+}
+
+.ai-form {
+  margin-top: 22px;
+}
+
+.ai-form p label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+
+.ai-form input:not([type="checkbox"]),
+.ai-form select {
+  width: 100%;
+}
+
+.ai-get {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 650;
+}
+
+.ai-remember {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.ai-remember input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--tan);
+}
+
+.guide-text {
+  max-width: 66ch;
+  margin-top: 40px;
+}
+
+.guide-text h3 {
+  font-size: clamp(28px, 2.8vw, 44px);
+  line-height: 1.05;
+}
+
+.guide-text > p {
+  margin: 16px 0 0;
+}
+
+.guide-text h4 {
+  margin: 34px 0 6px;
+  font-size: 22px;
+  font-weight: 750;
+}
+
+.guide-text .guide-what {
+  font-size: clamp(20px, 1.6vw, 24px);
+  line-height: 1.42;
+}
+
+.guide-text ol {
+  margin: 0;
+  padding-left: 26px;
+  list-style: decimal;
+}
+
+.guide-text ol li {
+  padding: 5px 0 5px 4px;
+  overflow-wrap: anywhere;
+}
+
+.guide-text a:has(code) {
+  text-decoration: underline 1.5px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--line);
+}
+
+.guide-text a:has(code):hover {
+  text-decoration-color: currentColor;
+}
+
+.guide-text ol p,
+.guide-text dl,
+.guide-text dd {
+  margin: 0;
+}
+
+.guide-text dl div {
+  padding: 5px 0;
+}
+
+.guide-text dt {
+  font-weight: 750;
+}
+
+.guide-text > .guide-by {
+  margin: 30px 0 10px;
+  color: var(--soft);
+}
+
+.take ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.take li {
+  padding: 18px 0 14px;
+  border-top: 1.5px solid var(--line);
+}
+
+.take li p {
+  max-width: 50ch;
+  margin: 0 0 10px;
+}
+
+.take li .step-actions {
+  margin-top: 0;
+}
+
+/* The print hangs a little crooked, like everything that was put up by hand. */
+.print {
+  width: min(62%, 300px);
+  margin: 26px 0 40px 8px;
+  padding: 0 0 20px;
+  background: var(--a-ground);
+  rotate: -2.4deg;
+  box-shadow: 0 0 0 1px var(--line), 12px 18px 26px rgb(10 24 18 / 0.3);
+}
+
+.print canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.print figcaption {
+  padding: 0 18px;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.print strong {
+  display: block;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.print small {
+  display: block;
+  margin-top: 8px;
+  color: var(--soft);
+  font-size: 14px;
+}
+
+@media (max-width: 979px) {
+  .leave {
+    grid-template: "guide" "take" "next" / minmax(0, 1fr);
+  }
+}
